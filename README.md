@@ -47,3 +47,19 @@ and until its secrets are set every run prints a `SKIP … not configured` line
 rather than passing quietly. The heartbeat needs `IDS_HEARTBEAT_URL` and
 `IDS_HEARTBEAT_TOKEN` (the token is `/var/lib/octopus-ids/heartbeat.token` on
 the host); see `nixos-hetzner/MONITORING.md`.
+
+## Map
+
+- `targets.json`: the list of sites to check. Public, so it holds only public URLs (or the names of secrets).
+- `check.mjs`: the whole check. `isUp` (the up/down rule), `step` (alert state machine: two failed runs to alert, one alert on recovery), `allowedUrl` and `resolveTarget` (which URLs may be probed), `notify` (Discord/Telegram/email), `main` (reads targets, runs them, writes the state file).
+- `mail.mjs`: dependency-free SMTP client for the optional email channel.
+- `.github/workflows/uptime.yml`: the schedule, and where repository secrets are passed to `check.mjs` as environment variables. On a push to `main` it only runs the tests.
+- `test/check.test.mjs`: tests for all of the above, including a rule check over `targets.json`.
+- The `state` branch (created by the workflow, not on `main`) holds `state.json`.
+
+## Adding things
+
+- **A target.** Add an object to `targets.json`: `{ "name": "...", "url": "https://<host>.octopustechnology.net/api/build" }`. Use the app's `/api/build` where it has one. Add `"strict": true` only when it must answer exactly 200. `name` must be unique (it is the key in the alert state); the optional `note` is appended to the outage alert. The URL must be https on the project's own domain, with no bare port and no private-service name (`allowedUrl` in `check.mjs`). `node --test` fails otherwise (test "targets are https, uniquely named...").
+- **A secret-backed target.** Use `urlEnv` (and `headersEnv`, a map of header name to env var name) instead of `url`, then pass each named variable in the `env:` block of the "Check" step in `.github/workflows/uptime.yml` from `${{ secrets.NAME }}`, and set the repository secret. An env var the workflow does not pass is never seen, and the target prints `SKIP ... not configured` on every run. Test: "a secret-backed target resolves from env, is skipped until configured, and never prints its URL".
+- **A notification channel.** Add it to `notify` in `check.mjs`, pass its secrets in the same workflow `env:` block, and make it a silent no-op when unset (as email is: `emailConfig` in `mail.mjs`). Follow the email tests in `test/check.test.mjs` for the pattern.
+- **Check a change.** `node --test`, then `node check.mjs /tmp/s.json` for one real run (the argument is the state file).
