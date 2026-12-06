@@ -1,6 +1,6 @@
 {
   "day": "2026-12-06",
-  "checkedAt": "2026-12-06T03:45:43.688Z",
+  "checkedAt": "2026-12-06T12:40:46.909Z",
   "targets": {
     "cortex bots": {
       "failRuns": 0,
@@ -108,6 +108,11 @@
       "since": null
     },
     "it": {
+      "failRuns": 0,
+      "alerted": false,
+      "since": null
+    },
+    "fab": {
       "failRuns": 0,
       "alerted": false,
       "since": null
