@@ -24,6 +24,7 @@
     { "name": "school", "url": "https://school.octopustechnology.net/api/build" },
     { "name": "coach", "url": "https://train.octopustechnology.net/api/build" },
     { "name": "it", "url": "https://it.octopustechnology.net/api/build" },
+    { "name": "fab", "url": "https://fab.octopustechnology.net/api/build" },
     { "name": "tools", "url": "https://tools.octopustechnology.net/api/build" },
     { "name": "blog", "url": "https://blog.octopustechnology.net/api/build" },
     { "name": "code", "url": "https://code.octopustechnology.net/api/build" },
