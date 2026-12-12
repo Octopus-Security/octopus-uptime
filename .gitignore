@@ -1,0 +1,2 @@
+# Alert state lives on the `state` branch (uptime.yml checks it out here); a local run writes it too.
+state/
