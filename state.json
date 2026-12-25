@@ -1,6 +1,6 @@
 {
   "day": "2026-12-25",
-  "checkedAt": "2026-12-25T00:54:45.662Z",
+  "checkedAt": "2026-12-25T14:56:29.576Z",
   "targets": {
     "cortex bots": {
       "failRuns": 0,
@@ -43,11 +43,6 @@
       "since": null
     },
     "pass": {
-      "failRuns": 0,
-      "alerted": false,
-      "since": null
-    },
-    "xmpp": {
       "failRuns": 0,
       "alerted": false,
       "since": null
