@@ -11,7 +11,6 @@
     { "name": "health", "url": "https://health.octopustechnology.net/api/build" },
     { "name": "planner", "url": "https://plan.octopustechnology.net/api/build" },
     { "name": "pass", "url": "https://pass.octopustechnology.net/" },
-    { "name": "xmpp", "url": "https://xmpp.octopustechnology.net/" },
     { "name": "shopper", "url": "https://shop.octopustechnology.net/api/build" },
     { "name": "kitchen", "url": "https://kitchen.octopustechnology.net/api/build" },
     { "name": "ee", "url": "https://ee.octopustechnology.net/api/build" },
