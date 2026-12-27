@@ -40,7 +40,7 @@ node --test               # tests
 node check.mjs /tmp/s.json # one real run from your machine
 ```
 
-The argument is the state file, so a local run never touches the `state` branch. With no alert settings in your environment, an alert prints "sent to no channel" and nothing goes out; the run exits 1 when a target is newly down. It uses Node 22 in the workflow. Targets are in `targets.json`.
+The argument is the state file, so a local run never touches the `state` branch. With no alert settings in your environment, an alert prints "sent to no channel" and nothing goes out; the run exits 1 when it raises a down alert (two failed runs in a row). It uses Node 22 in the workflow. Targets are in `targets.json`.
 
 **Secret-backed targets.** `targets.json` is public, so a target that must not
 be published (the `octopus-ids` heartbeat on the server) names environment
