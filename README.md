@@ -31,6 +31,26 @@ service that sends every other alert, is the thing that is down.
 GitHub runs scheduled workflows on a best-effort basis: expect a check every
 5–15 minutes, not exactly every 5.
 
+## Using it
+
+Uptime has no page. It watches by itself and writes to you only when something changes.
+
+1. **Read an alert.**
+    1. Open the alert in Discord, Telegram or your email, whichever is set up.
+    2. A line under **🔴 DOWN** names a site that failed two checks in a row, with the reason.
+    3. **🟢 Back up** names a site that answers again, and says how long it was down.
+    4. With nothing set up, GitHub's own email about a failed run is the alert.
+
+2. **See the latest checks.**
+    1. Open this repository on GitHub.
+    2. Press **Actions**.
+    3. Press **uptime** in the list on the left.
+    4. Press the newest run, then **Check**. Each site is on its own line, marked **up** or **DOWN**.
+
+3. **Check now instead of waiting.**
+    1. Open **Actions**, then **uptime**.
+    2. Press **Run workflow**, then the green **Run workflow** under it.
+
 ## Run it
 
 Node alone: there is no `package.json` and nothing to install.
