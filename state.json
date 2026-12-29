@@ -1,6 +1,6 @@
 {
-  "day": "2026-12-28",
-  "checkedAt": "2026-12-28T20:55:04.358Z",
+  "day": "2026-12-29",
+  "checkedAt": "2026-12-29T03:27:50.484Z",
   "targets": {
     "cortex bots": {
       "failRuns": 0,
@@ -73,9 +73,9 @@
       "since": null
     },
     "mma": {
-      "failRuns": 3,
-      "alerted": true,
-      "since": "2026-12-28T02:34:27.558Z"
+      "failRuns": 0,
+      "alerted": false,
+      "since": null
     },
     "games": {
       "failRuns": 0,
